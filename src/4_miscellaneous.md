@@ -93,6 +93,41 @@ loggers:
     level: debug
 ```
 
+## Release builds
+
+Release builds are made for Linux (x86_64, glibc 2.35 or later), macOS (one universal binary, for Apple silicon and
+Intel) and Windows (x86_64, with virtual smart card enrollment), in two builds:
+
+- **pbyk-&lt;version&gt;-…**: production, for the NIPR environment only.
+- **pbyk-test-&lt;version&gt;-…**: test, for the development and NIPR O&M environments. Not for production use.
+
+The binary opens the GUI; `pbyk --interactive` runs it as a command line tool. On macOS pbyk comes as an app bundle;
+`pbyk.app/Contents/MacOS/pbyk --interactive` runs it as a command line tool. On Linux it needs pcsc-lite and the
+WebKitGTK 4.1, GTK 3 and libxdo runtime packages, and on Windows the WebView2 runtime.
+
+The macOS binaries are signed with Red Hound Software, Inc.'s Developer ID and notarized by Apple; the Windows
+binaries are signed with Red Hound Software, Inc.'s code-signing certificate.
+
+### Checking a release build
+
+Each release carries SHA256SUMS, which lists the SHA-256 of every file as published, and each file carries a build
+provenance attestation. The attestations are checked with `gh`, GitHub's command line tool (the
+[GitHub CLI](https://cli.github.com/)):
+
+```bash
+gh attestation verify <file> --repo carl-wallace/pbyk
+```
+
+From v0.4.4, BUILT-SHA256SUMS lists the archives as the release workflow built them from the tag, before the macOS and
+Windows binaries were signed. Those archives and BUILT-SHA256SUMS itself carry the release workflow's attestation,
+which names the tag:
+
+```bash
+gh attestation verify BUILT-SHA256SUMS --repo carl-wallace/pbyk \
+  --signer-workflow carl-wallace/pbyk/.github/workflows/release.yml \
+  --source-ref refs/tags/v<version>
+```
+
 ## Source code
 
 The `pbyk` utility is written in the Rust programming language. The source code for the application is available

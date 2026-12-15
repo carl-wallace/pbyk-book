@@ -146,16 +146,16 @@ Re-enter new PIN:
 Enter new PIN Unlock Key (PUK); PUKs must be 6 to 8 bytes in length: 
 Re-enter new PIN Unlock Key (PUK): 
 $ ./pbyk -s 15995762 -a 5533442211 -e dev -i1 22735141
-Enter PIN for YubiKey with serial number 15995762: 
+Enter PIN for device with serial number 15995762: 
 Pre-enroll completed successfully: BF8FD6C91095CC4B02925EE299D3FD6A57F3F965
 $ ./pbyk -s 15995762 -a 5533442211 -e dev -i -2 93638350
-Enter PIN for YubiKey with serial number 15995762: 
+Enter PIN for device with serial number 15995762: 
 Enroll completed successfully
 $ ./pbyk -s 15995762 -e dev -i -3 19475568
-Enter PIN for YubiKey with serial number 15995762: 
+Enter PIN for device with serial number 15995762: 
 UKM completed successfully
 $ ./pbyk -s 15995762 -e dev -i -4 41537238
-Enter PIN for YubiKey with serial number 15995762: 
+Enter PIN for device with serial number 15995762: 
 Recover completed successfully
 ```
 

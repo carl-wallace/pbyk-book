@@ -1,8 +1,5 @@
 # Known Issues
 
-## General
-- GUI support is not presently provided for Linux
-
 ## GUI mode
 - Console window may remain visible when run in GUI mode except on Windows
 - State information is only saved when an action is performed, not when app is closed
