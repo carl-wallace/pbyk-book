@@ -1,7 +1,6 @@
 [book]
 authors = ["Carl Wallace"]
 language = "en"
-multilingual = false
 src = "src"
 title = "pbyk User's Guide"
 
@@ -9,6 +8,7 @@ title = "pbyk User's Guide"
 build-dir = "pbyk-book"
 
 [output.html]
+additional-js = ["no-autoprint.js"]
 
 [output.pdf]
 

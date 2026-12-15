@@ -1,6 +1,6 @@
 # Introduction
 
-The `pbyk` utility is a provides a command line interface and/or GUI interface to enroll [YubiKeys](https://www.yubico.com/products/yubikey-fips/)
+The `pbyk` utility provides a command line interface and/or GUI interface to enroll [YubiKeys](https://www.yubico.com/products/yubikey-fips/)
 with a [Purebred](https://public.cyber.mil/pki-pke/purebred/) instance. On Windows systems, support for enrolling [trusted platform module (TPM)-based
 virtual smart cards (VSCs)](https://learn.microsoft.com/en-us/windows/security/identity-protection/virtual-smart-cards/virtual-smart-card-overview) is also available.  Purebred is a [derived credential](https://csrc.nist.gov/pubs/sp/800/157/final) issuance system used by the U.S. Department of Defense.
 

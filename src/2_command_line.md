@@ -81,8 +81,7 @@ Name: Yubico YubiKey OTP+FIDO+CCID; Serial: 15995762
 
 ```bash
 > pbyk -v
-Name: Microsoft Virtual Smart Card 1
-Name: Microsoft Virtual Smart Card 0
+Name: Microsoft Virtual Smart Card 0; Serial: a5cc736faeb0a5f05cf80990705a30d3c0d1f3b6
 ```
 
 Next, reset the YubiKey so that it uses the expected management key. The app will automatically use `AES192` on YubiKey devices that are detected as supporting AES keys, i.e., those with firmware version 5.7.0 or later. For devices that do not support AES, `TDES` is used. The management key value is the same in both cases.
@@ -92,20 +91,13 @@ $ pbyk -s 15995762 -r
 Starting reset of YubiKey with serial number 15995762. Use Ctrl+C to cancel.
 Enter new PIN; PINs must contain 6 to 8 ASCII characters: 
 Re-enter new PIN: 
-Enter new PIN Unlock Key (PUK); PUKs must be 6 to 8 bytes in length: 
+Enter new PIN Unlock Key (PUK); PUKs must be 6 to 8 ASCII characters in length: 
 Re-enter new PIN Unlock Key (PUK): 
 ```
 
-A limited form of reset is provided for VSCs. For a reset comparable to that provided for Yubikeys, use the [tpmvscmgr](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr) utility.
-[Section 4](4_miscellaneous.md#managing-virtual-smart-cards-with-tpmvscmgr) provides some instructions for using tpmvscmgr
-to create or destroy VSCs. The reset support provided by `pbyk` only temporarily removes certificates associated with a VSC
-from the user's CAPI store to enable re-execution of the Purebred workflow. Keys corresponding to those certificates are not deleted from the VSC and may be re-registered
-with CAPI by the operating system. No PIN entry is required because the VSC itself is not being reset or recreated.
-
-```bash
->pbyk -s "Microsoft Virtual Smart Card 0" -r
-Starting reset of VSC with serial number Microsoft Virtual Smart Card 0. This may take a few seconds.
-```
+Release builds of `pbyk` do not reset VSCs. To start over with a VSC, destroy and recreate it with the
+[tpmvscmgr](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr) utility;
+[chapter 4](4_miscellaneous.md#managing-virtual-smart-cards-with-tpmvscmgr) provides instructions.
 
 ### Pre-enroll
 
@@ -114,7 +106,7 @@ Pre-enrollment OTP. Pre-enrollment must be completed within three minutes of gen
 
 ```bash
 $ pbyk -s 15995762 -a 5533442211 -1 74517780
-Enter PIN: 
+Enter PIN for device with serial number 15995762: 
 Pre-enroll completed successfully: 07E7730D014D55AFA800609C962E9FF40B61A5AD70E07AAC95E9F6911C4B48E1
 ```
 
@@ -122,7 +114,7 @@ When enrolling a VSC, PIN entry is not performed directly using `pbyk`. Instead,
 Windows virtual smart card system.
 
 <div align="center">
-    <img src="screenshots/vsc_pin_entry.png" width="400pm">
+    <img src="screenshots/vsc_pin_entry.png" width="400">
 </div>
 
 Pre-enrollment of a VSC is as shown above, but with the VSC name used as the serial number.
@@ -139,7 +131,7 @@ As with Pre-enrollment, the Enrollment operation must be completed within three 
 
 ```bash
 $ pbyk -s 15995762 -a 5533442211 -2 63999319
-Enter PIN: 
+Enter PIN for device with serial number 15995762: 
 Enroll completed successfully
 ```
 
@@ -160,7 +152,7 @@ generating the OTP value.
 
 ```bash
 $ pbyk -s 15995762 -3 38979363
-Enter PIN: 
+Enter PIN for device with serial number 15995762: 
 UKM completed successfully
 ```
 
@@ -180,7 +172,7 @@ generating the OTP value.
 
 ```bash
 $ pbyk -s 15995762 -4 30468894
-Enter PIN: 
+Enter PIN for device with serial number 15995762: 
 Recover completed successfully
 ```
 
