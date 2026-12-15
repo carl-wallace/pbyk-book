@@ -57,10 +57,6 @@ When a different device is selected, the form displayed by the app may change to
 When pre-enrolling a VSC, the process is similar except there is no PIN field, as the Windows virtual smart card system will prompt
 the user for the PIN directly.
 
-<div align="center">
-    <img src="screenshots/pre_enroll_vsc.png" width="640">
-</div>
-
 ### Enroll
 
 Next, the Purebred Agent will affirm the hash value displayed following pre-enrollment to establish trust in the device and will provide an Enrollment OTP.
@@ -74,10 +70,6 @@ The Serial Number field is a read-only text box and will feature the value selec
 
 When enrolling a VSC, the process is similar except there is no PIN field, as the Windows virtual smart card system will prompt
 the user for the PIN directly.
-
-<div align="center">
-    <img src="screenshots/enroll_vsc.png" width="640">
-</div>
 
 ### User key management
 
@@ -96,10 +88,6 @@ When a different device is selected, the form displayed by the app may change to
 When provisioning user keys to a VSC, the process is similar except there is no PIN field, as the Windows virtual smart card system will prompt
 the user for the PIN directly. Note, key generation in a virtual smart card is relatively slow. The UKM step may take several minutes.
 
-<div align="center">
-    <img src="screenshots/ukm_vsc.png" width="640">
-</div>
-
 ### Recover
 
 The Recover operation is optional and follows the same steps as described for UKM. After obtaining a UKM OTP complete
@@ -116,10 +104,6 @@ When recovering keys to a VSC, the process is similar except there is no PIN fie
 the user for the PIN directly. In some cases, installation of a recovered key into a VSC will fail, in which case a prompt will be displayed
 to the user and the key will be installed as a software
 credential.
-
-<div align="center">
-    <img src="screenshots/recover_vsc.png" width="640">
-</div>
 
 ## Using command-line interface
 
