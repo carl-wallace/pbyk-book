@@ -95,16 +95,9 @@ Enter new PIN Unlock Key (PUK); PUKs must be 6 to 8 ASCII characters in length:
 Re-enter new PIN Unlock Key (PUK): 
 ```
 
-A limited form of reset is provided for VSCs. For a reset comparable to that provided for Yubikeys, use the [tpmvscmgr](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr) utility.
-[Section 4](4_miscellaneous.md#managing-virtual-smart-cards-with-tpmvscmgr) provides some instructions for using tpmvscmgr
-to create or destroy VSCs. The reset support provided by `pbyk` only temporarily removes certificates associated with a VSC
-from the user's CAPI store to enable re-execution of the Purebred workflow. Keys corresponding to those certificates are not deleted from the VSC and may be re-registered
-with CAPI by the operating system. No PIN entry is required because the VSC itself is not being reset or recreated.
-
-```bash
->pbyk -s "Microsoft Virtual Smart Card 0" -r
-Starting reset of VSC with serial number Microsoft Virtual Smart Card 0. This may take a few seconds.
-```
+Release builds of `pbyk` do not reset VSCs. To start over with a VSC, destroy and recreate it with the
+[tpmvscmgr](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tpmvscmgr) utility;
+[chapter 4](4_miscellaneous.md#managing-virtual-smart-cards-with-tpmvscmgr) provides instructions.
 
 ### Pre-enroll
 
@@ -121,7 +114,7 @@ When enrolling a VSC, PIN entry is not performed directly using `pbyk`. Instead,
 Windows virtual smart card system.
 
 <div align="center">
-    <img src="screenshots/vsc_pin_entry.png" width="400pm">
+    <img src="screenshots/vsc_pin_entry.png" width="400">
 </div>
 
 Pre-enrollment of a VSC is as shown above, but with the VSC name used as the serial number.
